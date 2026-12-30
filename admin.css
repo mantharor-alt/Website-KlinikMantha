@@ -1,0 +1,709 @@
+/* =====================================
+   PENGATURAN DASAR
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #243247;
+}
+
+
+/* =====================================
+   PENGATURAN LOGIN DAN DASHBOARD
+===================================== */
+
+#loginPage {
+    display: flex;
+}
+
+#adminPage {
+    display: none;
+}
+
+#adminPage.admin-active {
+    display: flex;
+}
+
+
+/* =====================================
+   HALAMAN LOGIN
+===================================== */
+
+.login-page {
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #102c4c, #1c5277);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.login-logo {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 15px;
+}
+
+.login-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.login-card h1 {
+    color: #173b5b;
+    font-size: 27px;
+}
+
+.login-subtitle {
+    color: #8492a2;
+    margin: 8px 0 30px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #2479aa;
+    box-shadow: 0 0 0 3px rgba(36, 121, 170, 0.1);
+}
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #17618d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.login-button:hover {
+    background: #10496e;
+}
+
+.error-message {
+    color: #d93636;
+    font-size: 13px;
+    margin-bottom: 10px;
+    min-height: 16px;
+    text-align: left;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #17618d;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   DASHBOARD ADMIN
+===================================== */
+
+.admin-page {
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #153b5b;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 35px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+}
+
+.sidebar-brand h2 {
+    font-size: 18px;
+}
+
+.sidebar-brand small {
+    color: #b6c9d8;
+    font-size: 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item {
+    padding: 14px;
+    color: #d8e6f1;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #245778;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 5px;
+    border-top: 1px solid #41627c;
+}
+
+.profile-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #d5eafa;
+    color: #153b5b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.admin-profile strong {
+    display: block;
+    font-size: 13px;
+}
+
+.admin-profile small {
+    color: #b6c9d8;
+    font-size: 11px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px;
+    background: #244d6b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.logout-button:hover {
+    background: #356584;
+}
+
+
+/* =====================================
+   KONTEN UTAMA
+===================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    color: #173b5b;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.topbar p,
+.table-heading p,
+.management-header p {
+    color: #8492a2;
+    font-size: 14px;
+}
+
+.data-badge {
+    background: #e5f6ed;
+    color: #24814c;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.section-title {
+    font-size: 19px;
+    color: #243e57;
+    margin-bottom: 18px;
+}
+
+
+/* =====================================
+   KARTU RINGKASAN
+===================================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(20, 50, 75, 0.04);
+}
+
+.summary-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.blue {
+    background: #e4f1fc;
+    color: #287bb0;
+}
+
+.orange {
+    background: #fff1df;
+    color: #dc8b24;
+}
+
+.green {
+    background: #e4f7eb;
+    color: #28945a;
+}
+
+.purple {
+    background: #f0eaff;
+    color: #8056c8;
+}
+
+.summary-card p {
+    color: #8290a0;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.summary-card h2 {
+    font-size: 27px;
+    color: #243e57;
+}
+
+
+/* =====================================
+   MANAJEMEN ANTRIAN
+===================================== */
+
+.management-section {
+    margin-bottom: 35px;
+}
+
+.management-card {
+    background: white;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(20, 50, 75, 0.04);
+}
+
+.management-header {
+    margin-bottom: 22px;
+}
+
+.management-header h3 {
+    margin-bottom: 7px;
+    color: #243e57;
+}
+
+.management-card label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.management-card select {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+}
+
+.current-queue {
+    margin-top: 25px;
+    padding: 25px;
+    background: #edf5fb;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.current-queue small {
+    color: #71869a;
+}
+
+.current-queue h1 {
+    font-size: 43px;
+    color: #17618d;
+    margin: 12px 0;
+}
+
+.current-queue p {
+    color: #65798b;
+    font-size: 14px;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.action-buttons button,
+.refresh-button {
+    padding: 12px 17px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-primary {
+    background: #17618d;
+}
+
+.btn-success {
+    background: #26965c;
+}
+
+.btn-warning {
+    background: #dc922e;
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-warning:hover {
+    filter: brightness(0.9);
+}
+
+.admin-message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #287bb0;
+}
+
+
+/* =====================================
+   TABEL DATA ANTRIAN
+===================================== */
+
+.table-section {
+    margin-bottom: 35px;
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.table-heading .section-title {
+    margin-bottom: 7px;
+}
+
+.refresh-button {
+    background: #17618d;
+    white-space: nowrap;
+}
+
+.table-container {
+    background: white;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+thead {
+    background: #edf4f9;
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f3;
+    font-size: 13px;
+}
+
+th {
+    color: #526a7e;
+    font-weight: bold;
+}
+
+td {
+    color: #526274;
+}
+
+.empty-data {
+    text-align: center;
+    padding: 30px;
+    color: #929eaa;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-menunggu {
+    background: #fff1dc;
+    color: #bd781b;
+}
+
+.status-dipanggil {
+    background: #e2f0ff;
+    color: #287bb0;
+}
+
+.status-selesai {
+    background: #e2f6e9;
+    color: #24814c;
+}
+
+.status-dilewati {
+    background: #fce8e8;
+    color: #c44b4b;
+}
+
+footer {
+    text-align: center;
+    color: #98a5b2;
+    font-size: 12px;
+    padding: 20px;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+/* Sidebar tetap terlihat saat digulir (layar lebar) */
+@media (min-width: 651px) {
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .admin-page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        padding-bottom: 15px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .topbar,
+    .table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .action-buttons button {
+        width: 100%;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    #exportPoli {
+        padding: 12px;
+        border: 1px solid #dce4ec;
+        border-radius: 7px;
+        background: white;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+}
+
+/* =====================================
+   AREA EKSPOR CSV
+===================================== */
+
+.export-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 180px));
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.export-actions #exportPoli,
+.export-actions #exportCurrentButton {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #17618d;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.export-actions #exportPoli {
+    background: white;
+    color: #17618d;
+}
+
+.export-actions #exportCurrentButton:hover {
+    background: #10496e;
+}
+
+
+/* Tombol ekspor di ujung kanan, sejajar judul Manajemen Antrian */
+@media (min-width: 901px) {
+
+    .export-actions {
+        position: relative;
+        z-index: 1;
+        justify-content: end;
+        margin-bottom: -33px;
+    }
+
+}

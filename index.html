@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Mantha - Sistem Antrian</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="Images/png" href="Images/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="#" class="brand">
+            <img src="Images/logo.png" alt="Logo Klinik">
+            <span>Klinik Mantha</span>
+
+        </a>
+
+
+        <nav>
+            <button class="nav-link active" id="navHome" onclick="showPage('home')">⌂ Beranda</button>
+
+            <button class="nav-link" id="navStatus" onclick="showPage('status')">▤ Cek Status</button>
+        </nav>
+
+        <button class="staff-btn" onclick="window.location.href='admin.html'">
+            ♙ Petugas
+        </button>
+    </header>
+
+
+    <main>
+
+        <!-- HALAMAN 1 : BERANDA -->
+
+        <section id="homePage" class="page">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <span class="hero-label">＋ Layanan antrian klinik</span>
+
+                    <h1>
+                        Antri Tanpa Ribet,<br>
+                        Tanpa Menunggu Lama
+                    </h1>
+
+                    <p>
+                        Ambil nomor dari mana saja. Pantau giliran Anda
+                        sebelum datang ke klinik.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="showPage('takeQueue')">
+                            ▣ Ambil Antrian →
+                        </button>
+
+                        <button class="btn-outline" onclick="showPage('status')">
+                            ⌕ Cek Status
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="hero-image">
+                    <img src="Images/gambar_dokter2.png" alt="Ilustrasi Dokter dan Klinik">
+                </div>
+
+            </div>
+
+
+            <!-- ANTRIAN SAAT INI -->
+
+            <section class="queue-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Antrian saat ini</h2>
+                        <p>Lihat nomor yang sedang dipanggil di setiap poli.</p>
+                    </div>
+
+                    <span class="simulation-label">● Data simulasi</span>
+                </div>
+
+
+                <div class="current-queues">
+
+                    <div class="current-card">
+                        <div class="current-card-header">
+                            <span>🩺</span> Poli Umum
+                        </div>
+                        <div class="current-card-body">
+                            <p>Sedang dipanggil</p>
+                            <h3 id="homeUmum">A-003</h3>
+                            <hr>
+                            <span><b id="countUmum">5</b> orang menunggu</span>
+                        </div>
+                    </div>
+
+
+                    <div class="current-card">
+                        <div class="current-card-header">
+                            <span>🦷</span> Poli Gigi
+                        </div>
+                        <div class="current-card-body">
+                            <p>Sedang dipanggil</p>
+                            <h3 id="homeGigi">B-002</h3>
+                            <hr>
+                            <span></span><b id="countGigi">2</b> orang menunggu</span>
+                        </div>
+                    </div>
+
+
+                    <div class="current-card">
+                        <div class="current-card-header">
+                            <span>👶</span> Poli Anak
+                        </div>
+                        <div class="current-card-body">
+                            <p>Sedang dipanggil</p>
+                            <h3 id="homeAnak">C-001</h3>
+                            <hr>
+                            <span><b id="countAnak">0</b> orang menunggu</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- HALAMAN 2 : AMBIL ANTRIAN -->
+
+        <section id="takeQueuePage" class="page hidden">
+
+            <div class="form-container">
+
+                <button class="back-btn" onclick="showPage('home')">
+                    ← Kembali
+                </button>
+
+                <div class="form-heading">
+                    <span class="form-icon"></span>
+                    <h1>Ambil Nomor Antrian</h1>
+                    <p>Isi data diri Anda untuk mendapatkan nomor antrian.</p>
+                </div>
+
+                <form id="queueForm">
+
+                    <div class="form-group">
+                        <label for="patientName">Nama Lengkap *</label>
+                        <input type="text" id="patientName" placeholder="Masukkan nama lengkap" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientNIK">NIK *</label>
+                        <input type="text" id="patientNIK" placeholder="Masukkan 16 digit NIK" maxlength="16"
+                            inputmode="numeric" pattern="[0-9]{16}" title="NIK harus terdiri dari tepat 16 digit angka"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientPhone">Nomor HP *</label>
+                        <input type="tel" id="patientPhone" placeholder="Contoh: 081234567890" pattern="08[0-9]{8,13}"
+                            minlength="10" maxlength="15" title="Nomor HP harus diawali 08 dan terdiri dari 10-15 digit"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientDate">Tanggal Tujuan *</label>
+                        <input type="date" id="patientDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pilih Poli *</label>
+
+                        <div class="poli-options">
+
+                            <label class="poli-option">
+                                <input type="radio" name="poli" value="Umum" required>
+                                <span class="poli-option-content">
+                                    <span class="poli-icon">🩺</span>
+                                    <b>Poli Umum</b>
+                                    <small id="formUmum">Antrian tersedia</small>
+                                </span>
+                            </label>
+
+                            <label class="poli-option">
+                                <input type="radio" name="poli" value="Gigi">
+                                <span class="poli-option-content">
+                                    <span class="poli-icon">🦷</span>
+                                    <b>Poli Gigi</b>
+                                    <small id="formGigi">Antrian tersedia</small>
+                                </span>
+                            </label>
+
+                            <label class="poli-option">
+                                <input type="radio" name="poli" value="Anak">
+                                <span class="poli-option-content">
+                                    <span class="poli-icon">👶</span>
+                                    <b>Poli Anak</b>
+                                    <small id="formAnak">Antrian tersedia</small>
+                                </span>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-btn">
+                        Ambil Nomor Antrian →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- HALAMAN 3 : TIKET BERHASIL DIBUAT -->
+
+        <section id="ticketPage" class="page hidden">
+
+            <div class="ticket-container">
+
+                <div class="success-icon">✓</div>
+
+                <h1>Berhasil!</h1>
+                <p>Tiket antrian Anda sudah dibuat.</p>
+
+                <div class="ticket-box">
+
+                    <span class="ticket-label">▣ NOMOR ANTRIAN ANDA</span>
+
+                    <h2 id="ticketNumber">A-005</h2>
+
+                    <div class="ticket-details">
+
+                        <div>
+                            <span>Nama</span>
+                            <b id="ticketName">Nama Pasien</b>
+                        </div>
+
+                        <div>
+                            <span>Poli</span>
+                            <b id="ticketPoli">Poli Umum</b>
+                        </div>
+
+                        <div>
+                            <span>Tanggal & jam daftar</span>
+                            <b id="ticketDate">-</b>
+                        </div>
+
+                        <div>
+                            <span>Di depan Anda</span>
+                            <b id="ticketAhead">0 orang</b>
+                        </div>
+
+                        <div>
+                            <span>Estimasi tunggu</span>
+                            <b id="ticketEstimate">±0 menit</b>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="simulation-note">
+                    ⓘ Tiket simulasi, bukan untuk kunjungan klinik.
+                </p>
+
+                <div class="ticket-buttons">
+                    <button class="btn-primary" onclick="window.print()">
+                        ▣ Cetak
+                    </button>
+
+                    <button class="btn-outline" onclick="showPage('status')">
+                        ⌕ Cek Status
+                    </button>
+
+                    <button class="btn-outline" onclick="showPage('home')">
+                        ⌂ Beranda
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- HALAMAN 4 : CEK STATUS -->
+
+        <section id="statusPage" class="page hidden">
+
+            <div class="status-container">
+
+                <div class="status-heading">
+                    <span class="form-icon">▤</span>
+                    <h1>Status Antrian</h1>
+                    <p>Masukkan nomor tiket untuk mengetahui giliran Anda.</p>
+                </div>
+
+
+                <form id="searchForm" class="search-form">
+
+                    <input type="text" id="searchTicket" placeholder="Masukkan nomor tiket, mis. A-005" required>
+
+                    <button type="submit" class="btn-primary">
+                        ⌕ Cari
+                    </button>
+
+                </form>
+
+                <div class="example-numbers">
+                    Coba nomor:
+                    <button onclick="searchExample('A-005')">A-005</button>
+                    <button onclick="searchExample('A-003')">A-003</button>
+                    <button onclick="searchExample('A-001')">A-001</button>
+                    <button onclick="searchExample('A-999')">A-999</button>
+                </div>
+
+
+                <div id="searchMessage" class="search-message hidden"></div>
+
+
+                <!-- HASIL PENCARIAN -->
+
+                <div id="statusResult" class="status-result hidden">
+
+                    <div class="status-card">
+
+                        <div class="status-card-header">
+                            ▣ Tiket Anda
+                        </div>
+
+                        <div class="status-card-body">
+
+                            <h2 id="statusNumber">A-005</h2>
+
+                            <span id="statusBadge" class="status-badge waiting">
+                                MENUNGGU
+                            </span>
+
+                            <div class="progress-info">
+                                <span>♙ Di depan: <b id="statusAhead">0 orang</b></span>
+                                <span>◷ Estimasi: <b id="statusEstimate">±0 menit</b></span>
+                            </div>
+
+                            <div class="progress-track">
+                                <div id="progressBar" class="progress-bar"></div>
+                            </div>
+
+                            <div class="status-patient-info">
+                                <span>Nama</span>
+                                <b id="statusName">-</b>
+                                <span>Poli</span>
+                                <b id="statusPoli">-</b>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="calling-card">
+
+                        <div class="calling-header">
+                            ◖))) Sedang Dipanggil
+                        </div>
+
+                        <div class="calling-body">
+                            <div class="sound-icon">◖)))</div>
+                            <div>
+                                <h2 id="callingNumber">A-003</h2>
+                                <p id="callingPoli">Poli Umum</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABEL ANTRIAN -->
+
+                <div class="daily-queue">
+
+                    <div class="section-heading">
+                        <h2>▤ Antrian Hari Ini</h2>
+                        <span class="simulation-label">Data simulasi</span>
+                    </div>
+
+                    <div id="queueTables"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- HALAMAN 5 : PANEL ADMIN -->
+
+        <section id="adminPage" class="page hidden">
+
+            <div class="admin-container">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Panel Admin</h1>
+                        <p>Kelola dan pantau antrian pasien klinik.</p>
+                    </div>
+                    <span class="simulation-label">Data lokal</span>
+                </div>
+
+                <div class="admin-summary" id="adminSummary"></div>
+
+                <div class="admin-panel">
+
+                    <h2>Kelola Antrian</h2>
+
+                    <p>Pilih poli dan nomor antrian yang ingin diproses.</p>
+
+                    <div class="form-group">
+                        <label for="adminPoli">Pilih Poli</label>
+                        <select id="adminPoli">
+                            <option value="Umum">Poli Umum</option>
+                            <option value="Gigi">Poli Gigi</option>
+                            <option value="Anak">Poli Anak</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-actions">
+                        <button class="btn-primary" onclick="callNext()">
+                            Panggil Berikutnya
+                        </button>
+                        <button class="btn-outline" onclick="finishCurrent()">
+                            Selesaikan Antrian
+                        </button>
+                        <button class="btn-outline" onclick="skipCurrent()">
+                            Lewati Antrian
+                        </button>
+                    </div>
+
+                    <p id="adminMessage" class="admin-message"></p>
+
+                </div>
+
+                <div class="admin-panel">
+                    <h2>Daftar Seluruh Antrian</h2>
+                    <div id="adminTables"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-item">
+            <span class="footer-icon">◷</span>
+            <div>
+                <b>Jam Operasional</b>
+                <p>Senin – Sabtu, 07.00 – 21.00</p>
+            </div>
+        </div>
+
+        <div class="footer-item">
+            <span class="footer-icon">♧</span>
+            <div>
+                <b>Alamat</b>
+                <p>Jl. Sehat No. 123, Jakarta</p>
+            </div>
+        </div>
+
+        <div class="footer-item">
+            <span class="footer-icon">♧</span>
+            <div>
+                <b>Kontak</b>
+                <p>(021) 1234 5678</p>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+
+</body>
+
+</html>

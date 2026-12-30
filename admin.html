@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Klinik Mantha</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <!-- HALAMAN LOGIN -->
+    <section id="loginPage" class="login-page">
+        <div class="login-card">
+
+            <div class="login-logo">
+                <img src="Images/logo.png" alt="Logo Klinik">
+            </div>
+
+            <h1>Klinik Mantha</h1>
+            <p class="login-subtitle">Panel Khusus Petugas</p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Masukkan email petugas" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+
+                <p id="loginError" class="error-message"></p>
+
+                <button type="submit" class="login-button">
+                    Masuk ke Panel Admin
+                </button>
+
+            </form>
+
+            <a href="index.html" class="back-link">
+                ← Kembali ke Halaman Pasien
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- DASHBOARD ADMIN -->
+    <section id="adminPage" class="admin-page">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <img src="Images/logo.png" alt="Logo Klinik" class="brand-logo">
+
+                <div>
+                    <h2>Klinik Mantha</h2>
+                    <small>Admin Panel</small>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active">
+                    ▦ Dashboard
+                </a>
+
+                <a href="#antrian" class="menu-item">
+                    ☷ Data Antrian
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+                    <div class="profile-icon">A</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Petugas Klinik</small>
+                    </div>
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    ↪ Keluar
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Panel Petugas</h1>
+                    <p>Kelola dan pantau antrian pasien klinik.</p>
+                </div>
+
+                <span class="data-badge">● Data Lokal</span>
+
+            </header>
+
+
+            <!-- RINGKASAN ANTRIAN -->
+            <section id="dashboard">
+
+                <h2 class="section-title">Ringkasan Antrian</h2>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <div class="summary-icon blue">☷</div>
+                        <p>Total Antrian</p>
+                        <h2 id="totalQueue">0</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon orange">◷</div>
+                        <p>Menunggu</p>
+                        <h2 id="waitingQueue">0</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon green">✓</div>
+                        <p>Selesai</p>
+                        <h2 id="finishedQueue">0</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon purple">♙</div>
+                        <p>Sedang Dipanggil</p>
+                        <h2 id="calledQueue">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="export-actions">
+
+                <select id="exportPoli">
+                    <option value="Semua">Semua Poli</option>
+                    <option value="Umum">Poli Umum</option>
+                    <option value="Anak">Poli Anak</option>
+                    <option value="Gigi">Poli Gigi</option>
+                </select>
+
+                <button id="exportCurrentButton" class="refresh-button">
+                    ↓ Ekspor CSV
+                </button>
+
+            </div>
+
+
+            <!-- MANAJEMEN ANTRIAN -->
+            <section class="management-section">
+
+                <h2 class="section-title">Manajemen Antrian</h2>
+
+                <div class="management-card">
+
+                    <div class="management-header">
+                        <div>
+                            <h3>Pengaturan Antrian</h3>
+                            <p>Pilih poli untuk mengelola antrian pasien.</p>
+                        </div>
+                    </div>
+
+                    <label for="adminPoli">Pilih Poli</label>
+
+                    <select id="adminPoli">
+                        <option value="Umum">Poli Umum</option>
+                        <option value="Gigi">Poli Gigi</option>
+                        <option value="Anak">Poli Anak</option>
+                    </select>
+
+                    <div class="current-queue">
+
+                        <small>Nomor Antrian Saat Ini</small>
+
+                        <h1 id="currentNumber">-</h1>
+
+                        <p id="currentPatient">
+                            Belum ada pasien dipanggil
+                        </p>
+
+                    </div>
+
+                    <div class="action-buttons">
+
+                        <button id="callButton" class="btn-primary">
+                            Panggil Berikutnya
+                        </button>
+
+                        <button id="finishButton" class="btn-success">
+                            Selesaikan Antrian
+                        </button>
+
+                        <button id="skipButton" class="btn-warning">
+                            Lewati Antrian
+                        </button>
+
+                    </div>
+
+                    <p id="adminMessage" class="admin-message"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- TABEL SELURUH ANTRIAN -->
+            <section id="antrian" class="table-section">
+
+                <div class="table-heading">
+
+                    <div>
+                        <h2 class="section-title">Daftar Seluruh Antrian</h2>
+                        <p>Data pasien yang mengambil nomor antrian.</p>
+                    </div>
+
+                    <button id="refreshButton" class="refresh-button">
+                        ↻ Perbarui Data
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nomor Antrian</th>
+                                <th>Nama Pasien</th>
+                                <th>Poli</th>
+                                <th>Tanggal Tujuan</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminTables">
+                            <tr>
+                                <td colspan="6" class="empty-data">
+                                    Belum ada data antrian.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <footer>
+                © 2026 Klinik Mantha. Admin Panel.
+            </footer>
+
+        </main>
+
+    </section>
+
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js"></script>
+
+</body>
+
+</html>
